@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import './Navbar.css'
+import logo from './Photos/logo.webp';
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
@@ -36,7 +37,7 @@ export default function Navbar() {
     <header className={headerClasses} id="site-header">
       <nav className="nav container" aria-label="Primary navigation">
         <Link to="/" className="brand" aria-label="Gulika Global Enterprices — home">
-          <img src="/Public/logo.webp" alt="Gulika Global Enterprises Logo" className="brand__logo" />
+          <img src={logo} alt="Gulika Global Enterprises Logo" className="brand__logo" />
           <span className="brand__name">Gulika Global<span className="brand__accent">.</span></span>
         </Link>
 

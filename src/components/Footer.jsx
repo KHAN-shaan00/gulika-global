@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import "./Footer.css";
+import logo from './Photos/logo.webp';
 
 export default function Footer() {
   const [year, setYear] = useState(new Date().getFullYear());
@@ -17,7 +18,7 @@ export default function Footer() {
           <Link to="/" className="brand brand--footer" aria-label="Gulika Global — home">
             <span className="brand__mark" aria-hidden="true">
               <img
-                src="/Public/logo.webp"
+                src={logo}
                 className="brand__logo"
               />
             </span>
