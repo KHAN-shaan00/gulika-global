@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import './Navbar.css'
-import logo from './Photos/logo.webp';
+import logo from './logo.webp';
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)

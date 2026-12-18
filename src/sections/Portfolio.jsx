@@ -30,7 +30,7 @@ export default function Portfolio() {
         <a className="project-card__live-link" href="https://al-rizq.netlify.app/" target="_blank" rel="noopener noreferrer"
            aria-label="Visit the live Al-Rizq Restaurant website (opens in a new tab)">
           <div className="project-thumb project-thumb--screenshot">
-            <img className="project-thumb__img" src="/Public/Photos/p1ss1.jpeg" alt="Al-Rizq Restaurant homepage" width="1280" height="800" loading="lazy" />
+           <img className="project-thumb__img" src="/Photos/p1ss1.jpeg" alt="Al-Rizq Restaurant homepage" width="1280" height="800" loading="lazy" />
           </div>
           <span className="project-card__overlay project-card__overlay--live">
             View live site
@@ -53,11 +53,11 @@ export default function Portfolio() {
       id: 'pharmacy', category: 'webapp', live: true, delay: 1,
       media: (
         <Slider images={[
-          { src: '/Public/Photos/p2ss1.jpeg', alt: 'Pharmacy Dashboard Overview' },
-          { src: '/Public/Photos/p2ss2.jpeg', alt: 'Inventory Management' },
-          { src: '/Public/Photos/p2ss3.jpeg', alt: 'Billing and Invoices' },
-          { src: '/Public/Photos/p2ss4.jpeg', alt: 'Sales Reports' },
-        ]} />
+  { src: '/Photos/p2ss1.jpeg', alt: 'Pharmacy Dashboard Overview' },
+  { src: '/Photos/p2ss2.jpeg', alt: 'Inventory Management' },
+  { src: '/Photos/p2ss3.jpeg', alt: 'Billing and Invoices' },
+  { src: '/Photos/p2ss4.jpeg', alt: 'Sales Reports' },
+]} />
       ),
       badge: 'Live Software', badgeClass: '',
       cat: 'Custom Web App', title: 'Pharmacy Management System',
@@ -72,7 +72,8 @@ export default function Portfolio() {
         <a className="project-card__live-link" href="https://stbarbershops.netlify.app/" target="_blank" rel="noopener noreferrer"
            aria-label="Visit the live ST Barbershop website (opens in a new tab)">
           <div className="project-thumb project-thumb--screenshot">
-            <img className="project-thumb__img" src="/Public/Photos/p3ss1.png" alt="ST Barbershop homepage" width="1280" height="800" loading="lazy" />
+           <img className="project-thumb__img" src="/Photos/p3ss1.png" alt="ST Barbershop homepage" width="1280" height="800" loading="lazy" />
+
           </div>
           <span className="project-card__overlay project-card__overlay--live">
             View live site
@@ -94,11 +95,11 @@ export default function Portfolio() {
     {
       id: 'salon', category: 'webapp', comingSoon: true, delay: 3,
       media: (
-        <Slider variant="project-slider--soon" images={[
-          { src: '/Public/Photos/s4ss1.png', alt: 'Salon booking app customer view' },
-          { src: '/Public/Photos/s4ss2.png', alt: 'Salon admin dashboard' },
-          { src: '/Public/Photos/s4ss3.png', alt: 'Salon sales and earnings dashboard' },
-        ]} />
+       <Slider variant="project-slider--soon" images={[
+  { src: '/Photos/s4ss1.png', alt: 'Salon booking app customer view' },
+  { src: '/Photos/s4ss2.png', alt: 'Salon admin dashboard' },
+  { src: '/Photos/s4ss3.png', alt: 'Salon sales and earnings dashboard' },
+]} />
       ),
       overlay: 'Preview only', overlayClass: 'project-card__overlay--soon',
       badge: 'Coming soon', badgeClass: 'project-card__badge--soon',
