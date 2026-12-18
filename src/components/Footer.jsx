@@ -17,7 +17,7 @@ export default function Footer() {
           <Link to="/" className="brand brand--footer" aria-label="Gulika Global — home">
             <span className="brand__mark" aria-hidden="true">
               <img
-                src="./Public/logo.webp"
+                src="/Public/logo.webp"
                 className="brand__logo"
               />
             </span>
