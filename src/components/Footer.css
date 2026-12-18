@@ -1,0 +1,94 @@
+/* =========================================================
+   13. FOOTER
+   ========================================================= */
+.footer {
+  background: #060A14;
+  color: var(--text-on-dark);
+  padding-top: var(--space-6);
+}
+.footer__inner {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-5);
+  padding-bottom: var(--space-5);
+}
+.footer__tagline {
+  font-size: 0.875rem;
+  color: var(--text-on-dark-muted);
+  max-width: 32ch;
+  margin-top: 1rem;
+  line-height: 1.6;
+}
+.footer__note {
+  font-size: 0.75rem;
+  color: var(--text-on-dark-muted);
+  margin-top: 1.25rem;
+}
+.brand--footer .brand__name { color: #fff; }
+.brand--footer .brand__mark { color: var(--accent); }
+
+.footer__col .footer__title {
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #fff;
+  margin-bottom: 1.25rem;
+  font-weight: 700;
+}
+.footer__col ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  font-size: 0.875rem;
+}
+.footer__col a {
+  color: var(--text-on-dark-muted);
+  transition: color var(--dur-2) var(--ease-out);
+}
+.footer__col a:hover { color: #fff; }
+
+.footer__socials {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+.footer__socials a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-on-dark);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  transition: background var(--dur-2) var(--ease-out),
+              color var(--dur-2) var(--ease-out);
+}
+.footer__socials a:hover { background: var(--accent); color: #fff; }
+
+.footer__bottom { border-top: 1px solid rgba(255, 255, 255, 0.06); }
+.footer__bottom-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding-block: 1.5rem;
+  font-size: 0.75rem;
+  color: var(--text-on-dark-muted);
+}
+.footer__bottom-inner ul { display: flex; gap: 1.5rem; }
+.footer__bottom-inner a:hover { color: #fff; }
+
+@media (min-width: 640px) {
+  .footer__inner { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 1024px) {
+  .footer__inner { grid-template-columns: 1.6fr 1fr 1fr 1fr; }
+  .footer__bottom-inner {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}

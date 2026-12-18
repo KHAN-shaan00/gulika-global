@@ -1,0 +1,47 @@
+/* =========================================================
+   9. TECHNOLOGY STACK
+   ========================================================= */
+.stack {
+  padding-block: var(--section-y-tight);
+  background: var(--ink);
+  color: var(--text-on-dark);
+}
+.stack .section-eyebrow { color: #93BBFF; }
+.stack .section-eyebrow::before,
+.stack .section-eyebrow::after { background: currentColor; }
+.stack .section-title { color: #fff; }
+.stack .section-lead { color: var(--text-on-dark-muted); }
+.stack__grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  max-width: 800px;
+  margin-inline: auto;
+}
+.stack__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-pill);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--text-on-dark);
+  transition: background var(--dur-2) var(--ease-out),
+              border-color var(--dur-2) var(--ease-out),
+              color var(--dur-2) var(--ease-out);
+}
+.stack__chip:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #fff;
+}
+.stack__dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px rgba(47, 107, 255, 0.2);
+}

@@ -1,0 +1,165 @@
+/* =========================================================
+   4. SERVICES
+   ========================================================= */
+.services {
+  position: relative;
+  padding-block: var(--section-y);
+  background: var(--bg-warm);
+  border-top: 1px solid var(--border);
+}
+.services .section-head {
+  max-width: 640px;
+  margin-left: 0;
+  margin-bottom: var(--space-5);
+}
+.services .section-head--center {
+  margin-left: 0;
+  text-align: left;
+}
+.services .section-head--center .section-eyebrow::after { display: none; }
+
+.services__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  background: transparent;
+  border: none;
+}
+.service-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 2rem 1.75rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 4px 20px -10px rgba(10, 15, 28, 0.03);
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  overflow: hidden;
+}
+.service-card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+.service-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(47, 107, 255, 0.3);
+  box-shadow: 0 20px 40px -15px rgba(10, 15, 28, 0.08);
+  background: #FFFFFF;
+}
+.service-card:hover::before { transform: scaleX(1); }
+
+.service-card__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px; height: 48px;
+  border-radius: var(--radius-md);
+  background: var(--accent-soft);
+  color: var(--accent);
+  margin-bottom: 1.5rem;
+  transition: all 0.3s ease;
+}
+.service-card:hover .service-card__icon {
+  background: var(--accent);
+  color: #fff;
+  transform: scale(1.05) rotate(-3deg);
+  box-shadow: 0 8px 16px -6px var(--accent-ring);
+}
+.service-card__title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--text-heading);
+  margin-bottom: 0.6rem;
+  letter-spacing: -0.015em;
+}
+.service-card__desc {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+.service-card__benefits {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-bottom: 1.75rem;
+  flex: 1;
+}
+.service-card__benefits li {
+  position: relative;
+  padding-left: 1.5rem;
+  font-size: 0.8125rem;
+  color: var(--text);
+  line-height: 1.5;
+  font-weight: 500;
+}
+.service-card__benefits li::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0.45em;
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  background-color: var(--accent-soft);
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'><path d='M4 8.5l2.5 2.5L12 5.5' stroke='%232F6BFF' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+  background-size: 100%;
+  background-repeat: no-repeat;
+}
+.service-card__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin-top: auto;
+  transition: gap 0.2s ease;
+  align-self: flex-start;
+  text-decoration: none;
+}
+.service-card__cta svg { transition: transform 0.2s ease; }
+.service-card__cta:hover { gap: 0.6rem; }
+.service-card__cta:hover svg { transform: translateX(3px); }
+
+.service-card--featured {
+  background: var(--surface-dark);
+  border-color: var(--surface-dark);
+  box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.4);
+}
+.service-card--featured::before { background: #93BBFF; }
+.service-card--featured:hover {
+  background: var(--ink);
+  border-color: rgba(147, 187, 255, 0.3);
+  box-shadow: 0 24px 50px -20px rgba(10, 15, 28, 0.5);
+}
+.service-card--featured .service-card__title { color: #fff; }
+.service-card--featured .service-card__desc { color: var(--text-on-dark-muted); }
+.service-card--featured .service-card__benefits li { color: var(--text-on-dark); }
+.service-card--featured .service-card__benefits li::before {
+  background-color: rgba(47, 107, 255, 0.2);
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'><path d='M4 8.5l2.5 2.5L12 5.5' stroke='%2393BBFF' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+}
+.service-card--featured .service-card__icon {
+  background: rgba(47, 107, 255, 0.15);
+  color: #93BBFF;
+}
+.service-card--featured:hover .service-card__icon {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 8px 16px -6px rgba(47, 107, 255, 0.5);
+}
+.service-card--featured .service-card__cta { color: #93BBFF; }
+
+@media (min-width: 640px) {
+  .services__grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 1024px) {
+  .services__grid { grid-template-columns: repeat(4, 1fr); }
+}

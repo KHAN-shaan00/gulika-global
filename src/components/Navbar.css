@@ -1,0 +1,228 @@
+/* =========================================================
+   1. NAVIGATION
+   ========================================================= */
+.site-header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 100;
+  background: transparent;
+  transition: background var(--dur-3) var(--ease-out),
+              box-shadow var(--dur-3) var(--ease-out),
+              backdrop-filter var(--dur-3) var(--ease-out);
+}
+.site-header.is-scrolled {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: saturate(180%) blur(16px);
+  -webkit-backdrop-filter: saturate(180%) blur(16px);
+  box-shadow: 0 1px 0 rgba(10, 15, 28, 0.06);
+}
+.site-header:not(.is-scrolled) .nav__link,
+.site-header:not(.is-scrolled) .brand__name { color: #fff; }
+.site-header:not(.is-scrolled) .nav__toggle-bar { background: #fff; }
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  height: var(--nav-h);
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.0625rem;
+  color: var(--text-heading);
+  letter-spacing: -0.015em;
+}
+.brand__mark { display: inline-flex; color: var(--accent); }
+.brand__accent { color: var(--accent); }
+.brand__name { white-space: nowrap; }
+
+.nav__links {
+  display: none;
+  align-items: center;
+  gap: 2rem;
+  margin-left: auto;
+  margin-right: var(--space-4);
+  height: 100%;
+}
+.nav__link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 100%;
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  color: var(--text-heading);
+  padding: 0.4rem 0;
+  transition: color var(--dur-2) var(--ease-out);
+}
+.nav__link::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 1.5px;
+  background: currentColor;
+  border-radius: 1px;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur-2) var(--ease-out);
+}
+.nav__link:hover::after,
+.nav__link.is-active::after { transform: scaleX(1); }
+.nav__link:hover,
+.nav__link.is-active { color: var(--accent); }
+
+.nav__cta {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  line-height: 1;
+  padding: 0.6rem 1.25rem;
+}
+@media (min-width: 1024px) {
+  .nav__cta { display: inline-flex; }
+}
+
+.nav__toggle {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  margin-left: auto;
+  border-radius: var(--radius-sm);
+  transition: background var(--dur-2) var(--ease-out);
+}
+.nav__toggle:hover { background: rgba(148, 163, 184, 0.15); }
+.nav__toggle-bar {
+  display: block;
+  width: 22px;
+  height: 2px;
+  margin-inline: auto;
+  background: var(--text-heading);
+  border-radius: 2px;
+  transition: transform var(--dur-3) var(--ease-out),
+              opacity var(--dur-2) var(--ease-out),
+              background var(--dur-2) var(--ease-out);
+}
+.nav__toggle[aria-expanded="true"] .nav__toggle-bar:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.nav__toggle[aria-expanded="true"] .nav__toggle-bar:nth-child(2) { opacity: 0; }
+.nav__toggle[aria-expanded="true"] .nav__toggle-bar:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+.mobile-menu {
+  position: fixed;
+  inset: var(--nav-h) 0 0 0;
+  background: var(--ink);
+  padding: 2rem 1.5rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-6px);
+  transition: opacity var(--dur-3) var(--ease-out),
+              transform var(--dur-3) var(--ease-out);
+  z-index: 99;
+}
+.mobile-menu.is-open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+.mobile-menu__links { display: flex; flex-direction: column; }
+.mobile-menu__link {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 1rem 0;
+  font-family: var(--font-display);
+  font-size: 1.625rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #fff;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  transition: color var(--dur-2) var(--ease-out), padding var(--dur-2) var(--ease-out);
+}
+.mobile-menu__link::after {
+  content: "→";
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.35);
+  transition: color var(--dur-2) var(--ease-out);
+}
+.mobile-menu__link:hover { color: var(--accent); }
+.mobile-menu__link:hover::after { color: var(--accent); }
+.mobile-menu__cta {
+  margin-top: auto;
+  width: 100%;
+  padding: 1.1rem;
+}
+
+body.menu-open { overflow: hidden; }
+.site-header.menu-open .nav__toggle-bar { background: #fff; }
+.site-header.menu-open .brand__name { color: #fff; }
+.site-header.menu-open { background: var(--ink); box-shadow: none; }
+
+.brand__logo {
+  width: auto;
+  height: 32px;
+  object-fit: contain;
+  border-radius: 4px;
+}
+
+.site-header.is-scrolled.menu-open {
+  background: var(--ink) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: none !important;
+}
+.site-header.is-scrolled.menu-open .brand__name { color: #fff !important; }
+.site-header.is-scrolled.menu-open .nav__toggle-bar { background: #fff !important; }
+
+/* Mobile menu wedding highlight */
+.mobile-menu__link--highlight {
+  font-size: 1rem !important;
+  color: #F59E0B !important;
+  background: rgba(245, 158, 11, 0.1);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 1rem !important;
+  margin-top: 0.75rem;
+  margin-bottom: 0.75rem;
+  border-bottom: none !important;
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.mobile-menu__link--highlight:hover {
+  background: rgba(245, 158, 11, 0.2);
+  color: #FBBF24 !important;
+}
+.mobile-menu__link--highlight::after {
+  color: #F59E0B !important;
+  font-size: 0.875rem !important;
+}
+
+/* Mobile navbar responsive fix */
+@media (max-width: 1023px) {
+  .nav__links, .nav__cta { display: none !important; }
+  .nav__toggle { display: inline-flex !important; }
+  .mobile-menu { display: flex; }
+}
+@media (min-width: 1024px) {
+  .nav__links { display: flex !important; }
+  .nav__cta { display: inline-flex !important; }
+  .nav__toggle { display: none !important; }
+  .mobile-menu { display: none !important; }
+}
